@@ -12,9 +12,9 @@ const EVENT = {
     "Хорооллийн эцэст, Е-Март -ийн урд, Улаанбаатар хот, Баянгол дүүрэг, 32-р хороо", 
   phones: ["86118611"],
   // Яг тодорхой байршлын холбоостой бол энд солиорой
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("Очир титэм ресторан, Улаанбаатар"),
+  mapUrl:"https://maps.app.goo.gl/85VeoGcmgjnNb8N88",
+    // "https://www.google.com/maps/search/?api=1&query=" +
+    // encodeURIComponent("Очир титэм ресторан, Улаанбаатар"),
   signature:
     "Хүндэтгэсэн: Вагон ашиглалтын депогийн санхүү тасгийн хамт олноос.",
 };
