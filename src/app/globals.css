@@ -1,26 +1,933 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   1. ҮНДСЭН ӨНГӨ, ТОХИРГОО
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #d9b66f;
+  --gold-light: #fff0bd;
+  --gold-dark: #8e642c;
+  --red: #a90025;
+  --red-dark: #570014;
+  --background: #16050d;
+  --white: #fff8e9;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. ҮНДСЭН ХУУДАС
+========================================= */
+
+.invitation-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(120, 12, 40, 0.4),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #260711 0%,
+      #16050d 50%,
+      #310817 100%
+    );
+}
+
+.background-glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(190, 30, 65, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(217, 182, 111, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(217, 182, 111, 0.08),
+      transparent 30%
+    );
+
+  animation: backgroundGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundGlow {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   3. ЦАСНЫ ХӨДӨЛГӨӨН
+========================================= */
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  display: block;
+  border-radius: 50%;
+
+  background: #fff;
+
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 1),
+    0 0 14px rgba(255, 255, 255, 0.9),
+    0 0 22px rgba(255, 255, 255, 0.5);
+
+  opacity: 0.9;
+
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -20px, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.95;
+  }
+
+  90% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate3d(var(--drift, 40px), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   4. НЭЭХИЙН ӨМНӨХ НҮҮР
+========================================= */
+
+.invitation-scene {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  text-align: center;
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 850px;
+  animation: welcomeAppear 1.2s ease both;
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.welcome-stars {
+  margin-bottom: 28px;
+  color: var(--gold-light);
+  font-size: 35px;
+  letter-spacing: 15px;
+  text-shadow: 0 0 20px rgba(255, 220, 140, 0.8);
+  animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+  from {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.welcome-subtitle {
+  margin: 0 0 18px;
+  color: var(--gold-light);
+  font-size: 19px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   5. 3D ГАРЧИГ
+========================================= */
+
+.welcome-title {
+  margin: 0;
+  color: #fff4d8;
+  font-size: clamp(48px, 9vw, 100px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 3px;
+
+  text-shadow:
+    0 1px 0 #e8ca86,
+    0 2px 0 #d9b66f,
+    0 3px 0 #bd914b,
+    0 4px 0 #a77b32,
+    0 5px 0 #80551f,
+    0 8px 12px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(246, 226, 169, 0.4);
+}
+
+.welcome-title span {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold-light);
+  font-size: 1.35em;
+  font-weight: 900;
+  letter-spacing: 18px;
+
+  text-shadow:
+    0 1px 0 #fff0bd,
+    0 2px 0 #d9b66f,
+    0 3px 0 #bd914b,
+    0 4px 0 #a77b32,
+    0 6px 0 #80551f,
+    0 9px 15px rgba(0, 0, 0, 0.7),
+    0 0 35px rgba(246, 226, 169, 0.6);
+}
+
+.welcome-description {
+  margin: 35px 0;
+  color: rgba(255, 248, 233, 0.8);
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.welcome-footer {
+  margin-top: 35px;
+  color: rgba(217, 182, 111, 0.75);
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+/* =========================================
+   6. УРИЛГА НЭЭХ ТОВЧ
+========================================= */
+
+.open-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 17px 38px;
+
+  border: 1px solid #f6dfa0;
+  border-radius: 50px;
+
+  color: #4b071b;
+
+  background: linear-gradient(
+    135deg,
+    #fff0bd,
+    #d9b66f,
+    #b88632
+  );
+
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+
+  box-shadow:
+    0 5px 0 #80551f,
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(217, 182, 111, 0.25);
+
+  animation: gentleShake 1.5s ease-in-out infinite;
+
+  transition:
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.open-button span {
+  color: #8e642c;
+}
+
+.open-button:hover {
+  animation-play-state: paused;
+
+  box-shadow:
+    0 5px 0 #80551f,
+    0 12px 28px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(255, 220, 140, 0.5);
+}
+
+.open-button:active {
+  transform: translateY(3px);
+
+  box-shadow:
+    0 2px 0 #80551f,
+    0 5px 12px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes gentleShake {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  15% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+
+  30% {
+    transform: translateY(0) rotate(3deg);
+  }
+
+  45% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+
+  60% {
+    transform: translateY(0) rotate(3deg);
+  }
+
+  75% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+/* =========================================
+   7. ДУГТУЙНЫ 3D ОРЧИН
+========================================= */
+
+.envelope-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 520px;
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.envelope {
+  position: relative;
+  width: min(380px, 85vw);
+  height: 260px;
+  transform-style: preserve-3d;
+
+  filter:
+    drop-shadow(0 25px 25px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 5px 10px rgba(120, 0, 20, 0.25));
+}
+
+/* =========================================
+   8. ДУГТУЙНЫ АРЫН ХЭСЭГ
+========================================= */
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    #a90025 0%,
+    #85001c 35%,
+    #650015 70%,
+    #42000e 100%
+  );
+
+  box-shadow:
+    inset 0 3px 8px rgba(255, 180, 180, 0.2),
+    inset 0 -8px 15px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   9. УРИЛГЫН ЦААС
+========================================= */
+
+.envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  bottom: 5px;
+
+  width: 90%;
+  height: 95%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  overflow: hidden;
+  border-radius: 5px;
+
+  transform: translateY(0);
+  transition: transform 1.2s ease 0.4s;
+}
+
+.envelope-open .envelope-letter {
+  transform: translateY(-145px);
+  transition-delay: 0.3s;
+}
+
+.invitation-card {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  padding: 10px;
+
+  color: #5c351b;
+
+  background: linear-gradient(
+    135deg,
+    #fffdf5,
+    #f4e8cc 50%,
+    #fff9e9
+  );
+
+  opacity: 0;
+  transform: translateY(50px) scale(0.92);
+
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.invitation-card.card-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card-border {
+  min-height: 370px;
+  height: 100%;
+  padding: 25px 18px;
+
+  border: 2px solid #c49a4a;
+  outline: 1px solid rgba(196, 154, 74, 0.4);
+  outline-offset: -7px;
+}
+
+.card-content {
+  text-align: center;
+}
+
+.card-stars {
+  margin-bottom: 15px;
+  color: #b88632;
+  font-size: 23px;
+}
+
+.card-overline {
+  margin: 0 0 12px;
+  color: #8e642c;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.card-title {
+  margin: 0;
+  color: #78001d;
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: 3px;
+}
+
+.card-title span {
+  display: block;
+  margin-top: 5px;
+  color: #9b712e;
+  font-size: 17px;
+  letter-spacing: 5px;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto;
+  color: #b88632;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: #c49a4a;
+}
+
+.card-year {
+  margin: 0 0 18px;
+  color: #a77b32;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 10px;
+}
+
+/* =========================================
+   10. УРИЛГЫН МЭДЭЭЛЭЛ
+========================================= */
+
+.card-details {
+  opacity: 0;
+  transform: translateY(15px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.card-details.text-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-message {
+  margin: 10px auto 20px;
+  max-width: 300px;
+  color: #67482b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 12px 0;
+  color: #67482b;
+  font-size: 13px;
+}
+
+.detail-icon {
+  font-size: 16px;
+}
+
+.detail-item a {
+  color: #8e642c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-item a:hover {
+  color: #78001d;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(184, 134, 50, 0.4);
+
+  color: #9b712e;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   11. ДУГТУЙНЫ УРД ХЭСЭГ
+========================================= */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #b9002b 0%,
+    #940020 45%,
+    #680015 100%
+  );
+
+  clip-path: polygon(
+    0 0,
+    50% 55%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  box-shadow:
+    inset 0 2px 5px rgba(255, 210, 210, 0.2),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   12. ДУГТУЙНЫ ОНГОЙДОГ ХЭСЭГ
+========================================= */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  background: linear-gradient(
+    160deg,
+    #d00032 0%,
+    #a90028 40%,
+    #750019 100%
+  );
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 58%
+  );
+
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transform-style: preserve-3d;
+
+  backface-visibility: hidden;
+
+  transition:
+    transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+
+  box-shadow:
+    inset 0 2px 8px rgba(255, 220, 220, 0.3),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.envelope-open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* =========================================
+   13. АЛТАН ЛАЦ
+========================================= */
+
+.envelope-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 53%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  border: 2px solid #f8df9b;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff1b5 0%,
+    #e8c36d 25%,
+    #b88632 65%,
+    #80521d 100%
+  );
+
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 5px rgba(90, 45, 0, 0.35);
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s ease;
+}
+
+.envelope-seal span {
+  color: #7a0018;
+  font-size: 30px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.envelope-open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+/* =========================================
+   14. ДУГТУЙН ДООРХ ТАЙЛБАР
+========================================= */
+
+.scene-caption {
+  margin: 35px 0 0;
+  color: var(--gold-light);
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px rgba(217, 182, 111, 0.5);
+  animation: captionGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes captionGlow {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   15. ХӨГЖМИЙН ТОВЧ
+========================================= */
+
+.music-button {
+  position: fixed;
+  z-index: 20;
+  top: 20px;
+  right: 20px;
+
+  padding: 11px 18px;
+
+  border: 1px solid rgba(217, 182, 111, 0.7);
+  border-radius: 30px;
+
+  color: var(--gold-light);
+  background: rgba(50, 5, 20, 0.8);
+
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.music-button:hover {
+  background: rgba(120, 0, 30, 0.9);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+.page-footer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  width: 100%;
+  padding: 20px 0 5px;
+
+  color: rgba(217, 182, 111, 0.7);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.page-footer span {
+  color: var(--gold-light);
+}
+
+/* =========================================
+   17. УТАСНЫ ДЭЛГЭЦИЙН ТОХИРГОО
+========================================= */
+
+@media (max-width: 600px) {
+  .invitation-page {
+    padding: 35px 15px;
+  }
+
+  .welcome-stars {
+    font-size: 25px;
+    letter-spacing: 10px;
+  }
+
+  .welcome-subtitle {
+    font-size: 14px;
+    letter-spacing: 5px;
+  }
+
+  .welcome-title {
+    font-size: clamp(38px, 10vw, 60px);
+    letter-spacing: 1px;
+  }
+
+  .welcome-title span {
+    font-size: 1.25em;
+    letter-spacing: 12px;
+  }
+
+  .welcome-description {
+    margin: 25px 0;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .open-button {
+    gap: 10px;
+    padding: 15px 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-footer {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .envelope-container {
+    min-height: 460px;
+  }
+
+  .envelope {
+    width: min(340px, 88vw);
+    height: 225px;
+  }
+
+  .envelope-open .envelope-letter {
+    transform: translateY(-125px);
+  }
+
+  .invitation-card {
+    min-height: 350px;
+  }
+
+  .card-border {
+    min-height: 330px;
+    padding: 20px 12px;
+  }
+
+  .card-title {
+    font-size: 23px;
+  }
+
+  .card-title span {
+    font-size: 14px;
+  }
+
+  .card-year {
+    font-size: 32px;
+  }
+
+  .card-message {
+    font-size: 11px;
+  }
+
+  .detail-item {
+    font-size: 11px;
+  }
+
+  .scene-caption {
+    margin-top: 28px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .music-button {
+    top: 12px;
+    right: 12px;
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   18. ХӨДӨЛГӨӨН БАГАСГАХ ТОХИРГОО
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+  }
+
+  .open-button {
+    animation: none;
+  }
 }
