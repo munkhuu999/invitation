@@ -27,7 +27,7 @@ export const metadata = {
     locale: "mn_MN",
     images: [
       {
-        url: "/og.jpg",
+        url: "public/og.jpg",
         width: 1200,
         height: 630,
         alt: TITLE,
