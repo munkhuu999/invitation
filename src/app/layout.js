@@ -20,6 +20,10 @@ export const metadata = {
   metadataBase: new URL("https://invitation-zeta-self.vercel.app"),
   title: TITLE,
   description: DESCRIPTION,
+   icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
