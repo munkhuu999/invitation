@@ -9,14 +9,15 @@ const EVENT = {
   time: "18:00 цагт",
   venueName: "Очир титэм ресторан",
   address:
-    "Хорооллийн эцэст, Е-Март -ийн урд, Улаанбаатар хот, Баянгол дүүрэг, 32-р хороо", 
+    "Хороололын эцэст, Е-Март -ийн урд, Улаанбаатар хот, Баянгол дүүрэг, 32-р хороо", 
   phones: ["86118611"],
   // Яг тодорхой байршлын холбоостой бол энд солиорой
   mapUrl:"https://maps.app.goo.gl/85VeoGcmgjnNb8N88",
     // "https://www.google.com/maps/search/?api=1&query=" +
     // encodeURIComponent("Очир титэм ресторан, Улаанбаатар"),
   signature:
-    "Хүндэтгэсэн: Вагон ашиглалтын депогийн санхүү тасгийн хамт олноос.",
+    "Хүндэтгэсэн: Вагон ашиглалтын депогийн санхүү тасгийн хамт олноос. ",
+    signer: "Шинэ жилийн комисс",
 };
 
 /* 2026 оны 12 сар: 1-ний өдөр Мягмар гараг (Даваагаас эхэлбэл 1 хоосон нүд) */
@@ -546,11 +547,11 @@ export default function Home() {
                           {EVENT.address}
                         </p>
 
-                        <p className="mt-6 font-sans text-[11px] tracking-[4px] text-[#94703d]">
-                          ХОЛБОО БАРИХ
+                        <p className="mt-6 font-sans text-[12px] tracking-[4px] text-[#94703d]">
+                          The Golden Hour
                         </p>
 
-                        <div className="mt-3 flex flex-col items-center gap-2">
+                        {/* <div className="mt-3 flex flex-col items-center gap-2">
                           {EVENT.phones.map((phone) => (
                             <a
                               key={phone}
@@ -560,7 +561,7 @@ export default function Home() {
                               {phone}
                             </a>
                           ))}
-                        </div>
+                        </div> */}
 
                         <a
                           href={EVENT.mapUrl}
@@ -584,6 +585,9 @@ export default function Home() {
                           <p className="mx-auto max-w-[390px] text-[17px] italic leading-[1.8] text-[#64152d] max-[600px]:text-[15px]">
                             {EVENT.signature}
                           </p>
+                          <p className="mt-2 text-[19px] font-bold italic text-[#64152d] max-[600px]:text-[17px]">
+                               {EVENT.signer}
+                           </p>
                           <div className="mt-4 text-[#b18b4c]">✦</div>
                         </div>
                       </div>
