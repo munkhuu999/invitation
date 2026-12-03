@@ -25,14 +25,14 @@ export const metadata = {
     description: DESCRIPTION,
     type: "website",
     locale: "mn_MN",
-    images: [
-      {
-        url: "public/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: TITLE,
-      },
-    ],
+  images: [
+  {
+    url: "/og.jpg", 
+    width: 1200,
+    height: 630,
+    alt: TITLE,
+  },
+],
   },
   twitter: {
     card: "summary_large_image",
